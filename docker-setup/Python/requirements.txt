@@ -1,0 +1,5 @@
+confluent-kafka
+apache-flink
+numpy
+pandas
+cassandra-driver

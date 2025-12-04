@@ -1,0 +1,26 @@
+FROM cnfldemos/flink-kafka:1.19.1-scala_2.12-java17
+
+USER root
+
+# Cài Python + pip + PyFlink
+RUN apt-get update -y && \
+    apt-get install -y python3 python3-pip && \
+    ln -s /usr/bin/python3 /usr/bin/python && \
+    pip3 install apache-flink==1.19.1
+
+# Copy requirements.txt và cài thêm thư viện
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy jar
+COPY lib/*.jar /opt/flink/lib/
+
+
+# Entry point
+COPY entrypoint.sh /opt/flink/
+# Làm cho file entrypoint.sh có thể thực thi được
+RUN chmod +x /opt/flink/entrypoint.sh 
+ENTRYPOINT ["/opt/flink/entrypoint.sh"]
+
+# Set working directory
+WORKDIR /opt/flink/code
