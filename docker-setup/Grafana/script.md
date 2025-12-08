@@ -53,7 +53,7 @@ ORDER BY hours;
 
 
 -- Tỷ trọng công việc được quan tâm
-select count(job_id)
+select job_id, count(job_id)
 from user_tracking
 where dates = Curdate()
 group by job_id;

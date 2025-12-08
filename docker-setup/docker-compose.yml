@@ -233,7 +233,7 @@ services:
     volumes:
     - ./Grafana/data:/var/lib/grafana
 
-  # Kafka Broker
+  # Kafka Broker: chạy Kafka, lưu trữ và phân phối dữ liệu streaming
   broker:
     image: confluentinc/cp-kafka:8.0.0
     hostname: broker
@@ -261,7 +261,7 @@ services:
     networks:
       - project
 
-  # --- Service mới để tạo topic ---
+  # init-kafka: tạo các topic cần thiết trên Kafka khi container khởi động
   init-kafka:
     image: confluentinc/cp-kafka:8.0.0
     depends_on:
@@ -275,7 +275,7 @@ services:
     networks:
       - project
       
-  # Python Producer
+  # Python Producer: container chạy code Python gửi dữ liệu vào Kafka
   python:
     image: manual-python
     build:
@@ -287,7 +287,7 @@ services:
     networks:
       - project
 
-  # Flink SQL Client
+  # Flink SQL Client: client để submit SQL job hoặc truy vấn streaming trên Flink
   flink-sql-client:
     image: cnfldemos/flink-sql-client-kafka:1.19.1-scala_2.12-java17
     depends_on:
@@ -298,7 +298,7 @@ services:
     networks:
       - project
 
-  # Flink JobManager
+  # Flink JobManager: điều phối các job Flink, quản lý cluster
   flink-jobmanager:
     build:
       context: ./Flink/
@@ -306,7 +306,7 @@ services:
     image: manual_flink
     hostname: flink-jobmanager
     ports:
-      - 9081:9081
+      - 9081:9081  # giao diện web Flink
     command: jobmanager
     environment:
       - |
@@ -314,9 +314,10 @@ services:
         jobmanager.rpc.address: flink-jobmanager
         rest.bind-port: 9081
     volumes:
-      - ../code:/opt/flink/code
+      - ../code:/opt/flink/code  # mount code Flink
     networks:
       - project
+
 
   # =====================================
   # Spark Master (Engine xử lý dữ liệu theo batch)

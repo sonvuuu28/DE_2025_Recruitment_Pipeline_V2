@@ -218,6 +218,6 @@ def run_etl():
 #             run_etl()
 
 if __name__ == "__main__":
-    if DataSync.last_mysql_date() < DataSync.last_cassandra_date():
-        print("Running ETL Job...")
-        run_etl()
+    # if DataSync.last_mysql_date() < DataSync.last_cassandra_date():
+    print("Running ETL Job...")
+    run_etl()

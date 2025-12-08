@@ -1,2 +1,6 @@
+# confluent-kafka: thư viện dùng để tích hợp Kafka với Flink, cho phép đọc/ghi dữ liệu streaming từ Kafka
 confluent-kafka
+
+# apache-flink: gói cài đặt Flink, dùng để chạy các job xử lý dữ liệu streaming và batch
 apache-flink
+

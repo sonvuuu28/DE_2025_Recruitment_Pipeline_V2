@@ -1,0 +1,7 @@
+{"timestamp":"2025-12-04T12:09:44.227077","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager"}
+{"timestamp":"2025-12-04T12:09:44.228040","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/airfllow_scripts.py","logger":"airflow.models.dagbag.DagBag"}
+{"timestamp":"2025-12-04T12:09:45.170177","level":"info","event":"Tmp dir root location: /tmp","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-12-04T12:09:45.171827","level":"info","event":"Running command: ['/usr/bin/bash', '-c', '\\n        docker exec de_project_v2-spark-master-1 /bin/bash -c \"cd /opt/spark/code && python Spark.py\"\\n        ']","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-12-04T12:09:45.183711","level":"info","event":"Output:","logger":"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook"}
+{"timestamp":"2025-12-04T12:09:50.330772Z","level":"error","event":"Server indicated the task shouldn't be running anymore. Terminating process","detail":{"detail":{"reason":"not_running","message":"TI is no longer in the running state and task should terminate","current_state":"queued"}},"logger":"task"}
+{"timestamp":"2025-12-04T12:09:50.342666Z","level":"error","event":"Task killed!","logger":"task"}

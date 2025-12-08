@@ -1,3 +1,8 @@
-pyspark 
-cassandra-driver 
+# pyspark: thư viện Python để viết các job Spark 
+pyspark
+
+# cassandra-driver: kết nối Python với Cassandra, đọc/ghi dữ liệu trên Cassandra
+cassandra-driver
+
+# mysql-connector-python: kết nối Python với MySQL, thực hiện truy vấn và ghi dữ liệu
 mysql-connector-python

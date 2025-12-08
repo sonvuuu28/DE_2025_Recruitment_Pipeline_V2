@@ -1,26 +1,29 @@
+# Sử dụng image Flink tích hợp Kafka sẵn, dựa trên Flink 1.19.1, Scala 2.12, Java 17
 FROM cnfldemos/flink-kafka:1.19.1-scala_2.12-java17
 
+# Chạy các lệnh cài đặt với quyền root
 USER root
 
-# Cài Python + pip + PyFlink
+# Cài đặt Python 3, pip và PyFlink
 RUN apt-get update -y && \
     apt-get install -y python3 python3-pip && \
     ln -s /usr/bin/python3 /usr/bin/python && \
     pip3 install apache-flink==1.19.1
 
-# Copy requirements.txt và cài thêm thư viện
+# Copy file requirements.txt vào container và cài các thư viện Python bổ sung
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy jar
+# Copy tất cả file .jar vào thư mục lib của Flink
 COPY lib/*.jar /opt/flink/lib/
 
-
-# Entry point
+# Copy script entrypoint.sh vào container, script này sẽ được chạy khi container khởi động
 COPY entrypoint.sh /opt/flink/
-# Làm cho file entrypoint.sh có thể thực thi được
+# Cấp quyền thực thi cho entrypoint.sh
 RUN chmod +x /opt/flink/entrypoint.sh 
+
+# Chỉ định entrypoint khi container khởi động
 ENTRYPOINT ["/opt/flink/entrypoint.sh"]
 
-# Set working directory
+# Thiết lập thư mục làm việc mặc định cho các lệnh chạy trong container
 WORKDIR /opt/flink/code
