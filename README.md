@@ -18,6 +18,8 @@
 1. [I. Tổng quan dự án](#i-tổng-quan-dự-án)
 2. [II. Kết quả đạt được](#ii-kết-quả-đạt-được)
 
+> 📄 **Note**: Vui lòng tham khảo file `REPORT.pdf` đi kèm để hiểu chi tiết về kiến trúc hệ thống, luồng xử lý dữ liệu, thiết kế ETL và cách triển khai code cho từng thành phần.
+
 ---
 
 # I. Tổng quan dự án
